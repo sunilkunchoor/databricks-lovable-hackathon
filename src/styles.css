@@ -1,0 +1,186 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+ * PROJECT AEGIS — Terminal Design System
+ * Deep slate/charcoal surfaces, toxic-green accents,
+ * amber/red threat semantics. All tokens in oklch.
+ * ============================================================ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-toxic: var(--toxic);
+  --color-toxic-dim: var(--toxic-dim);
+  --color-threat: var(--threat);
+  --color-warn: var(--warn);
+  --color-grid: var(--grid);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --radius: 0.375rem;
+
+  /* Surfaces — deep slate */
+  --background: oklch(0.16 0.02 250);
+  --foreground: oklch(0.92 0.02 160);
+  --card: oklch(0.20 0.02 250);
+  --card-foreground: oklch(0.92 0.02 160);
+  --popover: oklch(0.18 0.02 250);
+  --popover-foreground: oklch(0.92 0.02 160);
+
+  /* Toxic green primary */
+  --primary: oklch(0.78 0.20 150);
+  --primary-foreground: oklch(0.14 0.02 250);
+  --secondary: oklch(0.26 0.02 250);
+  --secondary-foreground: oklch(0.92 0.02 160);
+  --muted: oklch(0.24 0.02 250);
+  --muted-foreground: oklch(0.65 0.03 160);
+  --accent: oklch(0.30 0.04 160);
+  --accent-foreground: oklch(0.92 0.20 150);
+
+  --destructive: oklch(0.62 0.24 25);
+  --destructive-foreground: oklch(0.98 0.01 160);
+
+  --border: oklch(0.32 0.03 160 / 35%);
+  --input: oklch(0.28 0.02 250);
+  --ring: oklch(0.78 0.20 150);
+
+  /* Custom semantic */
+  --toxic: oklch(0.82 0.22 150);
+  --toxic-dim: oklch(0.55 0.16 150);
+  --threat: oklch(0.62 0.24 25);
+  --warn: oklch(0.78 0.18 75);
+  --grid: oklch(0.32 0.03 160 / 25%);
+
+  --chart-1: oklch(0.78 0.20 150);
+  --chart-2: oklch(0.78 0.18 75);
+  --chart-3: oklch(0.62 0.24 25);
+  --chart-4: oklch(0.65 0.15 220);
+  --chart-5: oklch(0.70 0.18 300);
+
+  --sidebar: oklch(0.13 0.02 250);
+  --sidebar-foreground: oklch(0.85 0.04 160);
+  --sidebar-primary: oklch(0.78 0.20 150);
+  --sidebar-primary-foreground: oklch(0.14 0.02 250);
+  --sidebar-accent: oklch(0.22 0.03 160);
+  --sidebar-accent-foreground: oklch(0.92 0.20 150);
+  --sidebar-border: oklch(0.30 0.03 160 / 40%);
+  --sidebar-ring: oklch(0.78 0.20 150);
+}
+
+.dark {
+  /* dark mode mirrors :root — terminal is always dark */
+  --background: oklch(0.16 0.02 250);
+  --foreground: oklch(0.92 0.02 160);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { color-scheme: dark; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-mono);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--card) 85%, transparent),
+      color-mix(in oklch, var(--card) 70%, transparent)
+    );
+    backdrop-filter: blur(10px);
+    border: 1px solid color-mix(in oklch, var(--toxic) 18%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklch, var(--toxic) 10%, transparent),
+      0 0 0 1px color-mix(in oklch, var(--toxic) 6%, transparent);
+  }
+  .text-toxic { color: var(--toxic); }
+  .text-toxic-dim { color: var(--toxic-dim); }
+  .text-threat { color: var(--threat); }
+  .text-warn { color: var(--warn); }
+  .bg-toxic\/10 { background-color: color-mix(in oklch, var(--toxic) 10%, transparent); }
+  .border-toxic\/30 { border-color: color-mix(in oklch, var(--toxic) 30%, transparent); }
+  .border-threat\/40 { border-color: color-mix(in oklch, var(--threat) 40%, transparent); }
+  .bg-threat\/10 { background-color: color-mix(in oklch, var(--threat) 10%, transparent); }
+
+  .scanline::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      color-mix(in oklch, var(--toxic) 4%, transparent) 3px,
+      color-mix(in oklch, var(--toxic) 4%, transparent) 4px
+    );
+    mix-blend-mode: overlay;
+  }
+
+  @keyframes aegis-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--toxic) 70%, transparent); }
+    50% { box-shadow: 0 0 0 8px color-mix(in oklch, var(--toxic) 0%, transparent); }
+  }
+  .pulse-dot {
+    animation: aegis-pulse 1.8s ease-out infinite;
+  }
+
+  @keyframes aegis-marquee {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+  }
+}
