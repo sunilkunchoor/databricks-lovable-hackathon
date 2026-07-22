@@ -66,6 +66,19 @@ To fully populate the application dashboards, you can seed your Databricks Unity
 
 ![Databricks Data Workflow](./screenshots/data.png)
 
+### 3. Deploying to Vercel (Production)
+Because this application relies on secure server functions to query Databricks (and power the Copilot chatbot), it cannot be hosted on GitHub Pages statically. We have pre-configured a GitHub Actions workflow to seamlessly deploy this app to Vercel.
+
+1. Create a [Vercel account](https://vercel.com/) and install the Vercel CLI locally (`npm i -g vercel`).
+2. Run `vercel login` and then `vercel link` in the root of the project to connect it to a Vercel project.
+3. Once linked, grab the `projectId` and `orgId` from the generated `.vercel/project.json` file.
+4. Go to your GitHub repository settings -> **Secrets and variables** -> **Actions** and add the following repository secrets:
+   * `VERCEL_TOKEN`: Your Vercel personal access token (create one in your Vercel account settings).
+   * `VERCEL_ORG_ID`: The `orgId` from step 3.
+   * `VERCEL_PROJECT_ID`: The `projectId` from step 3.
+5. In your Vercel project settings, ensure you also add the Databricks environment variables (`DATABRICKS_API_KEY` and `LOVABLE_API_KEY`) so the server functions have access to them in production!
+6. Any push to the `main` branch will now automatically trigger a production build and deploy to Vercel.
+
 ### 3. Generate UI with Lovable
 Use the Lovable UI generator to create the frontend for Project AEGIS:
 1. Visit [https://lovable.dev/](https://lovable.dev/)
